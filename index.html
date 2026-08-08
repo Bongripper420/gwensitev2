@@ -46,7 +46,7 @@
         color: #ffffff;
         text-align: center;
         padding: 20px 0;
-        font-size: 2.5em;
+        font-size: clamp(1.5em, 6vw, 2.5em);
         font-weight: 700;
         letter-spacing: 5px;
         width: 100%;
@@ -170,7 +170,15 @@
         pointer-events: none;
       }
 
-      .dropdown:hover .dropdown-content {
+      @media (hover: hover) and (pointer: fine) {
+        .dropdown:hover .dropdown-content {
+          max-height: 300px;
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+
+      .dropdown.open .dropdown-content {
         max-height: 300px;
         opacity: 1;
         pointer-events: auto;
@@ -377,6 +385,13 @@
           padding: 20px !important;
           overflow-y: visible;
         }
+
+        .contact-text {
+          flex: 1 1 45%;
+          font-size: 0.85em;
+          padding: 8px;
+          margin: 0 4px;
+        }
       }
     </style>
   </head>
@@ -414,7 +429,7 @@
                 <span class="invisible-button" id="homeBtn">HOME</span>
               </div>
               <div class="button-container">
-                <span class="invisible-button" id="altBtn">ALT CONTENT</span>
+                <span class="invisible-button" id="altBtn">LINKS</span>
               </div>
             </div>
           </div>
@@ -443,16 +458,51 @@
 
     <script>
       var BANNER_GIF = "https://i.imgur.com/48i74LK.gif";
-      var IMAGE_MAP = {
-        1: BANNER_GIF,
-        2: BANNER_GIF,
-        3: BANNER_GIF,
-        4: BANNER_GIF,
-        5: BANNER_GIF,
-        6: BANNER_GIF,
+
+      // Each product now has its own image AND its own text.
+      // Edit the "title" / "body" fields below to customize what shows
+      // for each of the 6 products.
+      var PRODUCTS = {
+        1: {
+          img: BANNER_GIF,
+          title: "Product One",
+          body: "Description for product one goes here."
+        },
+        2: {
+          img: BANNER_GIF,
+          title: "Product Two",
+          body: "Description for product two goes here."
+        },
+        3: {
+          img: BANNER_GIF,
+          title: "Product Three",
+          body: "Description for product three goes here."
+        },
+        4: {
+          img: BANNER_GIF,
+          title: "Product Four",
+          body: "Description for product four goes here."
+        },
+        5: {
+          img: BANNER_GIF,
+          title: "Product Five",
+          body: "Description for product five goes here."
+        },
+        6: {
+          img: BANNER_GIF,
+          title: "Product Six",
+          body: "Description for product six goes here."
+        }
+      };
+
+      // Default (home) text, shown before any product is picked
+      var HOME_TEXT = {
+        title: "",
+        body: "i love you.<br />gwen"
       };
 
       var currentImage = BANNER_GIF;
+      var currentText = HOME_TEXT;
       var viewMode = "default";
 
       var contentInner = document.getElementById("contentInner");
@@ -462,10 +512,11 @@
           contentInner.innerHTML =
             '<div class="image-text left-text"></div>' +
             '<div class="content-image">' +
-            '<img id="mainImage" src="' + currentImage + '" alt="Placeholder Image" />' +
+            '<img id="mainImage" src="' + currentImage + '" alt="Product Image" />' +
             '</div>' +
             '<div class="image-text right-text">' +
-            '<p>i love you.<br />gwen</p>' +
+            (currentText.title ? '<h2>' + currentText.title + '</h2>' : '') +
+            '<p>' + currentText.body + '</p>' +
             '</div>';
         } else {
           contentInner.innerHTML =
@@ -477,12 +528,17 @@
       }
 
       function changeImage(type) {
-        currentImage = IMAGE_MAP[type] || BANNER_GIF;
+        var product = PRODUCTS[type];
+        if (!product) return;
+        currentImage = product.img;
+        currentText = { title: product.title, body: product.body };
         viewMode = "default";
         render();
       }
 
       document.getElementById("homeBtn").addEventListener("click", function () {
+        currentImage = BANNER_GIF;
+        currentText = HOME_TEXT;
         viewMode = "default";
         render();
       });
@@ -498,7 +554,19 @@
         button.style.setProperty("--index", index);
         button.addEventListener("click", function () {
           changeImage(button.getAttribute("data-img"));
+          dropdownEl.classList.remove("open");
         });
+      });
+
+      // tap-to-toggle dropdown for touch devices (hover still works on desktop)
+      var dropdownEl = document.querySelector(".dropdown");
+      var dropdownTrigger = dropdownEl.querySelector(".invisible-button");
+      dropdownTrigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        dropdownEl.classList.toggle("open");
+      });
+      document.addEventListener("click", function () {
+        dropdownEl.classList.remove("open");
       });
 
       render();
