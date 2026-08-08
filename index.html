@@ -7,10 +7,10 @@
     <title>GWEN</title>
     <style>
       :root {
-        --primary-color: #0e0d0d; /* title and contact bars backround color */
-        --secondary-color: #1b1919; /*top buttons background color */
-        --background-light: #131311; /* main background color */
-        --text-color: #ffffff; /* text color*/
+        --primary-color: #0e0d0d;
+        --secondary-color: #1b1919;
+        --background-light: #131311;
+        --text-color: #ffffff;
       }
 
       * {
@@ -28,7 +28,7 @@
       body {
         font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
           Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
-          sans-serif; /* font */
+          sans-serif;
         line-height: 1.6;
         background-color: var(--background-light);
         color: var(--text-color);
@@ -43,15 +43,13 @@
 
       .main-title {
         background-color: var(--primary-color);
-        color: black; /* title text color */
+        color: #ffffff;
         text-align: center;
         padding: 20px 0;
         font-size: 2.5em;
         font-weight: 700;
         letter-spacing: 5px;
-        text-shadow: -1px -1px 0 rgb(255, 187, 0), 1px -1px 0 rgb(255, 187, 0),
-          -1px 1px 0 rgb(255, 187, 0), 1px 1px 0 rgb(255, 187, 0);
-        width: 100%; /* title text outline*/
+        width: 100%;
         word-break: break-word;
       }
 
@@ -69,29 +67,29 @@
         flex-shrink: 0;
         border-radius: 8px;
         overflow: hidden;
-        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); /* banner shadow color */
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
         transition: transform 0.2s ease;
-        border: 2px solid rgba(255, 214, 107, 0.15); /* banner border color */
+        border: 2px solid rgba(255, 214, 107, 0.15);
       }
 
       .banner video {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transform: scale(1.01); /* banner slightly expands when hovered */
+        transform: scale(1.01);
         transition: transform 0.3s ease;
       }
 
       .banner:hover video {
-        transform: scale(1.03); /* banner slightly expands when hovered */
+        transform: scale(1.03);
         filter: brightness(1.1);
       }
 
       .content {
         flex-grow: 1;
-        background-color: rgb(19, 19, 18); /* interior background color */
+        background-color: rgb(19, 19, 18);
         border-radius: 8px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); /* interior box shadow color */
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
         display: flex;
         flex-direction: column;
         overflow: hidden;
@@ -104,8 +102,7 @@
         justify-content: space-between;
         align-items: stretch;
         height: 70px;
-        border-radius: 8px 8px 0 0;
-        min-height: 90px; /* interior top bar height */
+        min-height: 90px;
         flex-wrap: wrap;
         border-radius: 8px;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
@@ -136,12 +133,12 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        transition: background-color 0.3s ease, color 0.3s ease; /* button hover animation settings */
+        transition: background-color 0.3s ease, color 0.3s ease;
         text-decoration: none;
+        cursor: pointer;
       }
 
       .invisible-button:hover {
-        /* button animation info */
         background-color: rgba(143, 127, 66, 0.7);
         color: white;
       }
@@ -167,14 +164,13 @@
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-          opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* dropdown animation settings */
+          opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         backdrop-filter: blur(8px);
         border-radius: 0 0 8px 8px;
         pointer-events: none;
       }
 
       .dropdown:hover .dropdown-content {
-        /* dropdown buttons animation info */
         max-height: 300px;
         opacity: 1;
         pointer-events: auto;
@@ -191,14 +187,13 @@
         line-height: 1.5;
         border: none;
         cursor: pointer;
-        transition: background-color 0.3s ease;
         opacity: 0;
         transform: translateY(-10px);
-        transition: opacity 0.3s ease, transform 0.3s ease; /* dropdown buttons animation settings */
+        transition: opacity 0.3s ease, transform 0.3s ease,
+          background-color 0.3s ease;
       }
 
       .dropdown:hover .dropdown-content button {
-        /* dropdown buttons animation info */
         opacity: 1;
         transform: translateY(0);
         transition-delay: calc(0.05s * var(--index));
@@ -206,6 +201,19 @@
 
       .dropdown-content button:hover {
         background-color: var(--background-light);
+      }
+
+      .button-container {
+        flex: 1;
+        display: flex;
+        align-items: stretch;
+      }
+
+      .button-container > * {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
 
       .content-inner {
@@ -221,7 +229,7 @@
 
       .content-image {
         grid-column: 2;
-        max-width: 400px; /* middle image size */
+        max-width: 400px;
         margin: 0 auto;
       }
 
@@ -249,7 +257,7 @@
 
       .image-text.right-text {
         grid-column: 3;
-        max-width: 50%; /* right text width */
+        max-width: 50%;
         font-size: clamp(1rem, 1.5vw, 1.3em);
         line-height: 1.4;
         overflow: visible;
@@ -266,19 +274,6 @@
         justify-content: space-around;
         align-items: center;
         flex-wrap: wrap;
-      }
-
-      .button-container {
-        flex: 1;
-        display: flex;
-        align-items: stretch;
-      }
-
-      .button-container > * {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
       }
 
       .contact-text {
@@ -310,6 +305,10 @@
       }
 
       @media (max-width: 768px) {
+        body {
+          overflow: auto;
+        }
+
         .container {
           flex-direction: column;
         }
@@ -384,11 +383,9 @@
   <body>
     <div class="outer-container">
       <div class="main-title">GWEN</div>
-      <!-- Set title -->
 
       <div class="container">
         <div class="banner">
-          <!-- Left video banner -->
           <video
             src="https://i.imgur.com/48i74LK.gif"
             autoplay
@@ -402,55 +399,30 @@
             <div class="topbar-left">
               <div class="button-container">
                 <div class="dropdown">
-                  <a class="invisible-button dropdown-btn">PRODUCT</a>
-                  <div class="dropdown-content">
-                    <!-- Dropdown buttons,   "changeimage(#)">Buttontext<  -->
-                    <button onclick="changeImage('1')">1</button>
-                    <button onclick="changeImage('2')">2</button>
-                    <button onclick="changeImage('3')">3</button>
-                    <button onclick="changeImage('4')">4</button>
-                    <button onclick="changeImage('5')">5</button>
-                    <button onclick="changeImage('6')">6</button>
+                  <span class="invisible-button">PRODUCT</span>
+                  <div class="dropdown-content" id="dropdownContent">
+                    <button data-img="1">1</button>
+                    <button data-img="2">2</button>
+                    <button data-img="3">3</button>
+                    <button data-img="4">4</button>
+                    <button data-img="5">5</button>
+                    <button data-img="6">6</button>
                   </div>
                 </div>
               </div>
               <div class="button-container">
-                <!-- top bar button names -->
-                <a onclick="resetContent()" class="invisible-button"
-                  >HOME</a
-                >
+                <span class="invisible-button" id="homeBtn">HOME</span>
               </div>
               <div class="button-container">
-                <a onclick="alternateContent()" class="invisible-button"
-                  >ALT CONTENT</a
-                >
+                <span class="invisible-button" id="altBtn">ALT CONTENT</span>
               </div>
             </div>
           </div>
 
-          <div class="content-inner">
-            <div class="image-text left-text"></div>
-
-            <div class="content-image">
-              <!-- default image -->
-              <img
-                id="mainImage"
-                src="https://i.imgur.com/48i74LK.gif"
-                alt="Placeholder Image"
-              />
-            </div>
-            <div class="image-text right-text">
-              <!-- main text -->
-              <p>
-                i love you.
-                gwen
-              </p>
-            </div>
-          </div>
+          <div class="content-inner" id="contentInner"></div>
         </div>
 
         <div class="banner">
-          <!-- right video banner -->
           <video
             src="https://i.imgur.com/48i74LK.gif"
             autoplay
@@ -461,7 +433,6 @@
       </div>
 
       <div class="contact-info">
-        <!-- Contact info -->
         <span class="contact-text">Contact Info 1</span>
         <span class="contact-text">Contact Info 2</span>
         <span class="contact-text">Contact Info 3</span>
@@ -471,139 +442,66 @@
     </div>
 
     <script>
-      let selectedImageSrc = null;
-
-      function debounce(func, timeout = 50) {
-        let timer;
-        return (...args) => {
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            func.apply(this, args);
-          }, timeout);
-        };
-      }
-
-      const debouncedAdjustFontSize = debounce(() => {
-        try {
-          adjustFontSize();
-        } catch (e) {
-          console.error("resize observer error:", e);
-        }
-      });
-
-      window.addEventListener("resize", debouncedAdjustFontSize);
-      const observer = new ResizeObserver(debouncedAdjustFontSize);
-      observer.observe(document.querySelector(".right-text"));
-
-      function adjustFontSize() {
-        const textContainer = document.querySelector(".right-text");
-        if (!textContainer) return;
-
-        const container = textContainer.parentElement;
-
-        textContainer.style.fontSize = "";
-        const initialSize = parseFloat(
-          getComputedStyle(textContainer).fontSize
-        );
-
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
-        const minFontSize = isMobile ? 16 : 14;
-
-        try {
-          if (isMobile) {
-            textContainer.style.fontSize = `${Math.max(
-              minFontSize,
-              initialSize
-            )}px`;
-          }
-        } catch (e) {
-          console.log("resuize calc error:", e);
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", adjustFontSize);
-
-      function initDropdownButtons() {
-        const buttons = document.querySelectorAll(".dropdown-content button");
-        buttons.forEach((button, index) => {
-          button.style.setProperty("--index", index);
-          button.addEventListener("mouseenter", (e) => {
-            if (!e.target.closest(".dropdown").matches(":hover")) {
-              e.preventDefault();
-            }
-          });
-        });
-      }
-
-      // Image options here
-
-      function changeImage(type) {
-        const imageMap = {
-          1: "https://i.imgur.com/48i74LK.gif",
-          2: "https://i.imgur.com/48i74LK.gif",
-          3: "https://i.imgur.com/48i74LK.gif",
-          4: "https://i.imgur.com/48i74LK.gif",
-          5: "https://i.imgur.com/48i74LK.gif",
-          6: "https://i.imgur.com/48i74LK.gif",
-        };
-
-        const mainImage = document.getElementById("mainImage");
-        if (mainImage) {
-          selectedImageSrc = imageMap[type];
-          mainImage.src = selectedImageSrc;
-          adjustFontSize();
-        }
-      }
-
-      const defaultContent = {
-        leftText: "",
-        rightText: "",
-        imageSrc: "",
+      var BANNER_GIF = "https://i.imgur.com/48i74LK.gif";
+      var IMAGE_MAP = {
+        1: BANNER_GIF,
+        2: BANNER_GIF,
+        3: BANNER_GIF,
+        4: BANNER_GIF,
+        5: BANNER_GIF,
+        6: BANNER_GIF,
       };
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const leftText = document.querySelector(".image-text.left-text");
-        const rightText = document.querySelector(".image-text.right-text");
-        const mainImage = document.getElementById("mainImage");
+      var currentImage = BANNER_GIF;
+      var viewMode = "default";
 
-        if (leftText) defaultContent.leftText = leftText.innerHTML;
-        if (rightText) defaultContent.rightText = rightText.innerHTML;
-        if (mainImage) {
-          defaultContent.imageSrc = mainImage.src;
-          selectedImageSrc = mainImage.src;
+      var contentInner = document.getElementById("contentInner");
+
+      function render() {
+        if (viewMode === "default") {
+          contentInner.innerHTML =
+            '<div class="image-text left-text"></div>' +
+            '<div class="content-image">' +
+            '<img id="mainImage" src="' + currentImage + '" alt="Placeholder Image" />' +
+            '</div>' +
+            '<div class="image-text right-text">' +
+            '<p>i love you.<br />gwen</p>' +
+            '</div>';
+        } else {
+          contentInner.innerHTML =
+            '<div class="image-text right-text" style="text-align: center; grid-column: 1 / -1; max-width: 100%;">' +
+            '<h1>Alternate Content</h1>' +
+            '<p>meow.</p>' +
+            '</div>';
         }
+      }
+
+      function changeImage(type) {
+        currentImage = IMAGE_MAP[type] || BANNER_GIF;
+        viewMode = "default";
+        render();
+      }
+
+      document.getElementById("homeBtn").addEventListener("click", function () {
+        viewMode = "default";
+        render();
       });
 
-      function resetContent() {
-        const contentInner = document.querySelector(".content-inner");
-        if (!contentInner) return;
+      document.getElementById("altBtn").addEventListener("click", function () {
+        viewMode = "alt";
+        render();
+      });
 
-        contentInner.innerHTML = `
-          <div class="image-text left-text">${defaultContent.leftText}</div>
-          <div class="content-image">
-            <img id="mainImage" src="${
-              selectedImageSrc || defaultContent.imageSrc
-            }" alt="Placeholder Image" />
-          </div>
-          <div class="image-text right-text">${defaultContent.rightText}</div>
-        `;
+      // dropdown buttons
+      var dropdownButtons = document.querySelectorAll("#dropdownContent button");
+      dropdownButtons.forEach(function (button, index) {
+        button.style.setProperty("--index", index);
+        button.addEventListener("click", function () {
+          changeImage(button.getAttribute("data-img"));
+        });
+      });
 
-        adjustFontSize();
-      }
-
-      function alternateContent() {
-        const contentInner = document.querySelector(".content-inner");
-        if (contentInner) {
-          // PUT ALTERNATE CONTENT SHIT HERE
-          contentInner.innerHTML = `
-            <div class="image-text right-text" style="text-align: center; grid-column: 1 / -1; max-width: 100%;">
-              <h1>Alternate Content</h1>
-              <p>meow.</p>
-            </div>
-          `;
-          adjustFontSize();
-        }
-      }
+      render();
     </script>
   </body>
 </html>
