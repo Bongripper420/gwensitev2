@@ -22,7 +22,7 @@
       html,
       body {
         height: 100%;
-        overflow: hidden;
+        overflow: auto;
       }
 
       body {
@@ -58,7 +58,7 @@
         flex-direction: row;
         gap: 10px;
         padding: 10px;
-        overflow: hidden;
+        overflow: visible;
         flex-grow: 1;
       }
 
@@ -92,7 +92,7 @@
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
         display: flex;
         flex-direction: column;
-        overflow: hidden;
+        overflow: visible;
       }
 
       .content-topbar {
@@ -232,8 +232,8 @@
         justify-content: center;
         width: 100%;
         gap: clamp(12px, 4vw, 40px);
-        height: 100%;
-        overflow: auto;
+        flex: 1;
+        overflow: visible;
       }
 
       .content-image {
